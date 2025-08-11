@@ -3,18 +3,23 @@ import React from 'react';
 import './Board.css';
 import { Cell } from '../Cell/Cell';
 
-export const Board = () => {
+export const Board = (props) => {
+  const cells = props.cellValues.map((value, index) => {
+
+    const canHighlight = props.winningCombination &&
+                         props.winningCombination.indexOf(index) >= 0;
+
+    return <Cell
+              key={index}
+              value = {value}
+              canHighlight={canHighlight}
+              onClick={() => props.cellClicked(index)} >
+            </Cell>
+});
+
   return (
     <div id="board">
-        <Cell value="X" canHighlight={true} />
-        <Cell value="X" canHighlight={true} />
-        <Cell value="X" canHighlight={true} />
-        <Cell value="O" canHighlight={false} />
-        <Cell value="O" canHighlight={false} />
-        <Cell value="X" canHighlight={false} />
-        <Cell value="O" canHighlight={false} />
-        <Cell value="" canHighlight={false} />
-        <Cell value="" canHighlight={false} />
+        {cells}
     </div>
   );
 }
